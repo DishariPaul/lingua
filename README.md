@@ -61,6 +61,11 @@ It supports multiple languages, speech output, and a clean glassmorphism UI.
 * Public LibreTranslate API may have rate limits
 * For best performance, use local LibreTranslate
 
+## Important Note on Translation Service
+This project uses public LibreTranslate instances for translation.
+These servers may occasionally be unavailable due to rate limits or downtime.
+To ensure a smooth user experience, fallback handling has been implemented so the application remains functional even if the translation service is temporarily unavailable.
+
 ## Future Improvements
 * Searchable language dropdown
 * Language flags UI
@@ -69,7 +74,7 @@ It supports multiple languages, speech output, and a clean glassmorphism UI.
 * Mobile responsiveness improvements
 
 ## Author
-        Dishari Paul
+       **Dishari Paul**
 
 ## Acknowledgements
 * LibreTranslate API
