@@ -74,7 +74,7 @@ To ensure a smooth user experience, fallback handling has been implemented so th
 * Mobile responsiveness improvements
 
 ## Author
-       **Dishari Paul**
+**Dishari Paul**
 
 ## Acknowledgements
 * LibreTranslate API
