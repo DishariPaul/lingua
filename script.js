@@ -48,7 +48,7 @@ themeToggle.addEventListener("click", () => {
 // ============================== LANGUAGE LOADING ========================================
 async function loadLanguages() {
     try {
-        const res   = await fetch("http://127.0.0.1:5001/languages");
+        const res   = await fetch("https://lingua-jnxf.onrender.com/languages");
         const langs = await res.json();
         sourceSelect.innerHTML = "";
         targetSelect.innerHTML = "";
@@ -157,7 +157,7 @@ async function doTranslate() {
     if (source === target) { showToast("Source and target are the same"); return; }
     showLoading(true);
     try {
-        const res  = await fetch("http://127.0.0.1:5001/translate", {
+        const res  = await fetch("https://lingua-jnxf.onrender.com/translate", {
             method:  "POST",
             headers: { "Content-Type": "application/json" },
             body:    JSON.stringify({ text, source, target })
