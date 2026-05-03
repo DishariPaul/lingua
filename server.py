@@ -86,15 +86,29 @@ def detect_language():
 def list_languages():
     """Proxy LibreTranslate's /languages endpoint to frontend."""
     try:
-        resp = requests.get(f"{LT_URL}/languages", timeout=10)
+        resp = requests.get(f"{LT_URL}/languages", timeout=5)
         resp.raise_for_status()
         data = resp.json()
-        # Ensure valid format
-        if not isinstance(data, list):
-            return jsonify({"error": "Invalid response format"}), 500
-        return jsonify(data)
+        # If valid response from API
+        if isinstance(data, list) and len(data) > 0:
+            return jsonify(data)
+        # If response is weird → trigger fallback
+        raise Exception("Invalid API response")
     except Exception as e:
-        return jsonify({"error": str(e)}), 500
+        print("Languages API failed:", e)  # helpful for logs
+        # FALLBACK (always works)
+        return jsonify([
+            {"code": "en", "name": "English"},
+            {"code": "es", "name": "Spanish"},
+            {"code": "fr", "name": "French"},
+            {"code": "de", "name": "German"},
+            {"code": "hi", "name": "Hindi"},
+            {"code": "ar", "name": "Arabic"},
+            {"code": "zh", "name": "Chinese"},
+            {"code": "ja", "name": "Japanese"},
+            {"code": "ru", "name": "Russian"},
+            {"code": "pt", "name": "Portuguese"}
+        ])
 
 
 # ── Run Server ────────────────────────────────────────────────────
