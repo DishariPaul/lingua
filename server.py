@@ -46,7 +46,6 @@ def translate_text():
     if len(text) > 5000:
         return jsonify({"error": "Text exceeds 5000 character limit"}), 400
     try:
-        # Try direct translation first
         result = lt_post("/translate", {
             "q": text,
             "source": source_lang,
@@ -59,12 +58,16 @@ def translate_text():
             "confidence": result.get("detectedLanguage", {}).get("confidence", 1.0),
             "input": text,
         })
-    except requests.exceptions.ConnectionError:
-        return jsonify({"error": "Cannot reach LibreTranslate."}), 503
-    except requests.exceptions.HTTPError as e:
-        return jsonify({"error": f"LibreTranslate error: {e.response.text}"}), 502
     except Exception as e:
-        return jsonify({"error": str(e)}), 500
+        print("Translation failed:", e)
+
+        # user-friendly fallback response
+        return jsonify({
+            "translatedText": "⚠️ Translation service unavailable. Try again later.",
+            "detectedSourceLang": None,
+            "confidence": 0,
+            "input": text
+        })
 
 @app.route("/detect", methods=["POST"])
 def detect_language():
@@ -80,7 +83,13 @@ def detect_language():
             "confidence": top.get("confidence"),
         })
     except Exception as e:
-        return jsonify({"error": str(e)}), 500
+        print("Detection failed:", e)
+        # Fallback, so app doesn't crash
+        return jsonify({
+            "language": None,
+            "confidence": 0
+        })
+
 
 @app.route("/languages", methods=["GET"])
 def list_languages():
