@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lingua — Translation Tool</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+    <!-- Background Orbs -->
+    <div class="bg-orb bg-orb--1" aria-hidden="true"></div>
+    <div class="bg-orb bg-orb--2" aria-hidden="true"></div>
+    <div class="bg-orb bg-orb--3" aria-hidden="true"></div>
+    <!-- Header -->
+    <header class="header">
+        <div class="header__logo">
+        <span class="header__logo-mark">L</span>
+        <span class="header__logo-name">ingua</span>
+        <!-- <span class="header__logo-mark">F</span>
+        <span class="header__logo-name">low</span> -->
+        </div>
+        <nav class="header__nav">
+        <span class="header__tagline">Translate. Understand. Evolve.</span>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark mode">
+            <span class="theme-toggle__icon theme-toggle__icon--sun">☀</span>
+            <span class="theme-toggle__icon theme-toggle__icon--moon">☽</span>
+            <div class="theme-toggle__slider"></div>
+        </button>
+        </nav>
+    </header>
+    <!-- Hero -->
+    <section class="hero">
+        <!-- <p class="hero__eyebrow">Powered by </p> -->
+        <h1 class="hero__title">
+        Every word,<br/>
+        <em>perfectly rendered.</em>
+        </h1>
+    </section>
+
+    <section class="container-box">
+        <div class="lang-bar">
+            <div class="lang-selector glass">
+                <select id="sourceLang"></select>
+            </div>
+            <button class="swap-btn" id="swapBtn" aria-label="Swap languages">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M7 16V4m0 0L3 8m4-4l4 4"/>
+                <path d="M17 8v12m0 0l4-4m-4 4l-4-4"/>
+                </svg>
+            </button>
+            <div class="lang-selector glass">
+                <select id="targetLang"></select>
+            </div>
+        </div>
+        <!-- Translation Panels -->
+        <div class="panels">
+        <!-- Source Panel -->
+        <div class="panel panel--source">
+            <div class="panel__header">
+            <span class="panel__label" id="sourceLangLabel">English</span> 
+            <div class="panel__actions">
+                <button class="icon-btn" id="clearBtn" aria-label="Clear text" title="Clear">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+                <button class="icon-btn" id="micBtn" aria-label="Use microphone" title="Speak">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+                </button>
+            </div>
+            </div>
+            <textarea
+            class="panel__textarea"
+            id="sourceText"
+            placeholder="Enter text to translate…"
+            maxlength="5000"
+            spellcheck="true"
+            autofocus
+            ></textarea>
+            <div class="panel__footer">
+            <span class="char-count" id="charCount">0 / 5000</span>
+            <button class="translate-btn" id="translateBtn">
+                <span class="translate-btn__text">Translate</span>
+                <svg class="translate-btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+            </div>
+        </div>
+        <!-- Target Panel -->
+        <div class="panel panel--target">
+            <div class="panel__header">
+            <span class="panel__label" id="targetLangLabel">Spanish</span>   
+            <div class="panel__actions">
+                <button class="icon-btn" id="copyBtn" aria-label="Copy translation" title="Copy">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                </button>
+                <button class="icon-btn" id="speakBtn" aria-label="Speak translation" title="Listen">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                </button>
+            </div>
+            </div>
+            <div class="panel__output" id="translationOutput">
+            <span class="panel__placeholder">Translation will appear here…</span>
+            </div>
+            <div class="panel__footer panel__footer--target">
+            <div class="confidence-bar" id="confidenceContainer" style="display:none;">
+                <span class="confidence-label">Confidence</span>
+                <div class="confidence-track">
+                <div class="confidence-fill" id="confidenceFill"></div>
+                </div>
+                <span class="confidence-pct" id="confidencePct"></span>
+            </div>
+            </div>
+        </div>
+        </div><!-- /panels -->
+
+        <!-- Loading Overlay -->
+        <div class="loading-overlay" id="loadingOverlay" aria-hidden="true">
+        <div class="loading-dots">
+            <span></span><span></span><span></span>
+        </div>
+        <p class="loading-text">Translating…</p>
+        </div>
+    </section>
+
+
+    <!-- Quick Phrases -->
+    <section class="phrases">
+        <h2 class="phrases__title">Quick Phrases</h2>
+        <div class="phrases__grid">
+        <button class="phrase-chip" data-text="Hello, how are you?">Hello, how are you?</button>
+        <button class="phrase-chip" data-text="Where is the nearest hospital?">Nearest hospital?</button>
+        <button class="phrase-chip" data-text="Thank you very much.">Thank you very much.</button>
+        <button class="phrase-chip" data-text="I don't understand.">I don't understand.</button>
+        <button class="phrase-chip" data-text="Can you speak more slowly?">Speak more slowly?</button>
+        <button class="phrase-chip" data-text="How much does this cost?">How much does this cost?</button>
+        </div>
+    </section>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast" role="alert" aria-live="polite"></div>
+
+    
+    <script src="script.js"></script>
+
+</body>
+</html>
