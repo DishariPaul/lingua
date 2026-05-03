@@ -14,7 +14,7 @@ CORS(app)
 # Production fallback: public API
 LT_URL = os.getenv(
     "LIBRETRANSLATE_URL",
-    "https://translate.argosopentech.com"
+    "https://libretranslate.de"
 )
 LT_APIKEY = os.getenv("LIBRETRANSLATE_APIKEY", "") 
 
